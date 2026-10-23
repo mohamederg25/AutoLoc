@@ -1,0 +1,11 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/{{vehiculeId}}'
+method: DELETE
+order: 8000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 204", () => {
+          pm.response.to.have.status(204);
+      });

@@ -1,0 +1,28 @@
+$kind: http-request
+url: '{{asiApiUrl}}/employes'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "Trabelsi",
+      "prenom": "Sarra",
+      "role": "AGENT"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const employeId = pm.response.json().idEmploye;
+          pm.expect(employeId).to.be.a("number");
+          pm.collectionVariables.set("employeId", employeId);
+      });

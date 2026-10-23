@@ -1,0 +1,28 @@
+$kind: http-request
+url: '{{asiApiUrl}}/maintenances'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "2026-11-02",
+      "dateFin": "2026-11-04",
+      "description": "Vidange"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const maintenanceId = pm.response.json().idMaintenance;
+          pm.expect(maintenanceId).to.be.a("number");
+          pm.collectionVariables.set("maintenanceId", maintenanceId);
+      });

@@ -1,0 +1,27 @@
+$kind: http-request
+url: '{{asiApiUrl}}/employes'
+method: POST
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "idEmploye": 1,
+      "nom": "Trabelsi",
+      "prenom": "Sarra",
+      "role": "AGENT"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 400", () => {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Message d'erreur", () => {
+          pm.expect(pm.response.json().message).to.include("identifiant");
+      });

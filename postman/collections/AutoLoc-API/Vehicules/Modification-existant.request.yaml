@@ -1,0 +1,29 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/{{vehiculeId}}'
+method: PUT
+order: 6000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "immatriculation": "TN-{{$timestamp}}",
+      "marque": "Peugeot",
+      "modele": "208",
+      "categorie": "CITADINE",
+      "tarifJournalier": 110.0,
+      "statut": "DISPONIBLE"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 200", () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Donnée mise à jour", () => {
+          pm.expect(pm.response.json().tarifJournalier).to.eql(110);
+      });

@@ -1,0 +1,31 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "immatriculation": "TU-{{$timestamp}}",
+      "marque": "Peugeot",
+      "modele": "208",
+      "categorie": "CITADINE",
+      "tarifJournalier": 90.0,
+      "statut": "DISPONIBLE"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const vehiculeId = pm.response.json().idVehicule;
+          pm.expect(vehiculeId).to.be.a("number");
+          pm.collectionVariables.set("vehiculeId", vehiculeId);
+      });

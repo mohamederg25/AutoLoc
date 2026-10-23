@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.*;
@@ -25,8 +27,10 @@ public class Contrat {
     private boolean valide;
 
     @OneToMany(mappedBy = "contrat", fetch = FetchType.EAGER)
+    @JsonManagedReference("contrat-paiements")
     private Set<Paiement> paiements;
 
     @OneToOne(mappedBy = "contrat")
+    @JsonIgnore
     private Reservation reservation;
 }

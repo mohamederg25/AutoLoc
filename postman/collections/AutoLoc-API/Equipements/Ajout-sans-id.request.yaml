@@ -1,0 +1,26 @@
+$kind: http-request
+url: '{{asiApiUrl}}/equipements'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "libelle": "GPS"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const equipementId = pm.response.json().idEquipement;
+          pm.expect(equipementId).to.be.a("number");
+          pm.collectionVariables.set("equipementId", equipementId);
+      });

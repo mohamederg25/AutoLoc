@@ -1,0 +1,11 @@
+$kind: http-request
+url: '{{asiApiUrl}}/reservations/9999'
+method: DELETE
+order: 9000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 404", () => {
+          pm.response.to.have.status(404);
+      });

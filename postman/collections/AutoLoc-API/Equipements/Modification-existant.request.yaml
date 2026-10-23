@@ -1,0 +1,24 @@
+$kind: http-request
+url: '{{asiApiUrl}}/equipements/{{equipementId}}'
+method: PUT
+order: 6000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "libelle": "Siège bébé"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 200", () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Donnée mise à jour", () => {
+          pm.expect(pm.response.json().libelle).to.eql("Siège bébé");
+      });

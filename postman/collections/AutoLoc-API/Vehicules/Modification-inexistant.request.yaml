@@ -1,0 +1,25 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/9999'
+method: PUT
+order: 7000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "immatriculation": "TN-{{$timestamp}}",
+      "marque": "Peugeot",
+      "modele": "208",
+      "categorie": "CITADINE",
+      "tarifJournalier": 110.0,
+      "statut": "DISPONIBLE"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 404", () => {
+          pm.response.to.have.status(404);
+      });

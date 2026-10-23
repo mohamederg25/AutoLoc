@@ -1,0 +1,7 @@
+name: local
+values:
+  - key: asiApiUrl
+    value: 'http://localhost:8082/api'
+    enabled: true
+    type: default
+    description: URL racine de l'application des APIs

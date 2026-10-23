@@ -1,0 +1,31 @@
+$kind: http-request
+url: '{{asiApiUrl}}/clients'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "Ben Salah",
+      "prenom": "Amine",
+      "email": "amine@mail.tn",
+      "telephone": "22000000",
+      "numPermis": "P-123456",
+      "dateInscription": "2026-11-02"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const clientId = pm.response.json().idClient;
+          pm.expect(clientId).to.be.a("number");
+          pm.collectionVariables.set("clientId", clientId);
+      });

@@ -1,0 +1,23 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/9999'
+method: PUT
+order: 7000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "AutoLoc Centre",
+      "ville": "Tunis",
+      "adresse": "Rue de Marseille",
+      "telephone": "71111111"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 404", () => {
+          pm.response.to.have.status(404);
+      });

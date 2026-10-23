@@ -1,0 +1,29 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "AutoLoc Centre",
+      "ville": "Tunis",
+      "adresse": "Avenue Habib Bourguiba",
+      "telephone": "71000000"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Identifiant généré", () => {
+          const agenceId = pm.response.json().idAgence;
+          pm.expect(agenceId).to.be.a("number");
+          pm.collectionVariables.set("agenceId", agenceId);
+      });

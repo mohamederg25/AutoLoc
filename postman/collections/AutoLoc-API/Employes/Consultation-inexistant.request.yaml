@@ -1,0 +1,15 @@
+$kind: http-request
+url: '{{asiApiUrl}}/employes/9999'
+method: GET
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 404", () => {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Corps d'erreur JSON", () => {
+          pm.expect(pm.response.json().status).to.eql(404);
+      });
