@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.*;
@@ -25,8 +27,10 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @JsonManagedReference("agence-vehicules")
     private Set<Vehicule> vehicules ;
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnore
     private Set<Employe> employes;
 }
