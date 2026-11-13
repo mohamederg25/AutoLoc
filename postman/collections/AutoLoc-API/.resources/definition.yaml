@@ -1,1 +1,10 @@
 $kind: collection
+variables:
+  agenceId: ""
+  vehiculeId: ""
+  clientId: ""
+  employeId: ""
+  equipementId: ""
+  maintenanceId: ""
+  reservationId: ""
+  contratId: ""

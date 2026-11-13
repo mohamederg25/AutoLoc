@@ -1,0 +1,12 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/{{vehiculeId}}'
+method: GET
+order: 3100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("L'équipement a été ajouté au véhicule", () => {
+          const ids = pm.response.json().equipements.map(e => e.idEquipement);
+          pm.expect(ids).to.include(pm.collectionVariables.get("equipementId"));
+      });

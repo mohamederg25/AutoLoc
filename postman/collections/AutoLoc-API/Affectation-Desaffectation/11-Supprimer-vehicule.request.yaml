@@ -1,0 +1,12 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/{{vehiculeId}}'
+method: DELETE
+order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      console.log("Suppression du véhicule -> statut " + pm.response.code);
+      pm.test("Réponse reçue (voir le statut dans la console)", () => {
+          pm.expect(pm.response.code).to.be.oneOf([204, 400, 409, 500]);
+      });

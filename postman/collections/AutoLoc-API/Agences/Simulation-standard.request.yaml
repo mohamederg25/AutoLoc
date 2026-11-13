@@ -1,0 +1,9 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}/simuler?jours=5&offre=STANDARD'
+method: GET
+order: 5250
+queryParams:
+  - key: jours
+    value: '5'
+  - key: offre
+    value: STANDARD

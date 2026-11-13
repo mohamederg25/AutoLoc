@@ -1,0 +1,9 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}/simuler?jours=2&offre=WEEKEND'
+method: GET
+order: 5500
+queryParams:
+  - key: jours
+    value: '2'
+  - key: offre
+    value: WEEKEND

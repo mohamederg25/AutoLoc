@@ -1,0 +1,14 @@
+$kind: http-request
+url: '{{asiApiUrl}}/employes'
+method: GET
+order: 5400
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Le premier employé du test invalide n'a pas été inséré", () => {
+          const agenceId = pm.collectionVariables.get("agenceId");
+          const employes = pm.response.json().filter(e => e.agence && e.agence.idAgence === agenceId);
+          pm.expect(employes.length).to.eql(2);
+          pm.expect(employes.map(e => e.nom)).to.not.include("Mansour");
+      });

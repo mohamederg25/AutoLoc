@@ -1,0 +1,30 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}/employes'
+method: PUT
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "AutoLoc Lac",
+      "ville": "Tunis",
+      "adresse": "Les Berges du Lac",
+      "telephone": "71111111",
+      "employes": [
+        { "nom": "Ben Ali", "prenom": "Ahmed", "role": "MANAGER" },
+        { "nom": "Gharbi", "prenom": "Ines", "role": "AGENT" }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Effectif = 2", () => {
+          pm.expect(pm.response.json().effectif).to.eql(2);
+      });

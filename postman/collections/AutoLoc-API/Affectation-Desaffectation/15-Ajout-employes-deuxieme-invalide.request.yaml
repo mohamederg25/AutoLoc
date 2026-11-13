@@ -1,0 +1,27 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}/employes'
+method: PUT
+order: 5200
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "AutoLoc Lac MODIFIEE",
+      "ville": "Tunis",
+      "adresse": "Les Berges du Lac",
+      "telephone": "71111111",
+      "employes": [
+        { "nom": "Mansour", "prenom": "Karim", "role": "AGENT" },
+        { "idEmploye": 999999, "nom": "Invalide", "prenom": "Employe", "role": "AGENT" }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 400 (deuxième employé invalide)", () => {
+          pm.response.to.have.status(400);
+      });

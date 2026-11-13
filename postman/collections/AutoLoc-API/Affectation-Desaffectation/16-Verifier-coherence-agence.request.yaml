@@ -1,0 +1,15 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}'
+method: GET
+order: 5300
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const agence = pm.response.json();
+      pm.test("Agence non modifiée (rollback)", () => {
+          pm.expect(agence.nom).to.eql("AutoLoc Lac");
+      });
+      pm.test("Effectif toujours = 2", () => {
+          pm.expect(agence.effectif).to.eql(2);
+      });

@@ -43,4 +43,19 @@ public class VehiculeController {
     public void deleteById(@PathVariable Long id) {
         vehiculeService.deleteById(id);
     }
+
+    @PutMapping("/{idVehicule}/desaffecter")
+    public void desaffecterAgence(@PathVariable Long idVehicule) {
+        vehiculeService.desaffecterAgence(idVehicule);
+    }
+
+    @PutMapping("/{idVehicule}/agences/{idAgence}")
+    public void affecterAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        vehiculeService.affecterAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public void affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
 }

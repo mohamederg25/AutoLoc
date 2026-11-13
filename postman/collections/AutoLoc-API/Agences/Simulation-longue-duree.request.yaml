@@ -1,0 +1,9 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}/simuler?jours=30&offre=LONGUE_DUREE'
+method: GET
+order: 5750
+queryParams:
+  - key: jours
+    value: '30'
+  - key: offre
+    value: LONGUE_DUREE

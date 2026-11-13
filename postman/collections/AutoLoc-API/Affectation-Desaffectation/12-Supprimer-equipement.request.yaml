@@ -1,0 +1,12 @@
+$kind: http-request
+url: '{{asiApiUrl}}/equipements/{{equipementId}}'
+method: DELETE
+order: 4100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      console.log("Suppression de l'équipement -> statut " + pm.response.code);
+      pm.test("Réponse reçue (voir le statut dans la console)", () => {
+          pm.expect(pm.response.code).to.be.oneOf([204, 400, 409, 500]);
+      });

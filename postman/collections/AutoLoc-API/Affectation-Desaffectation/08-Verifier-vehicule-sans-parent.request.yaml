@@ -1,0 +1,12 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/{{agenceId}}'
+method: GET
+order: 2400
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Le véhicule n'appartient plus à l'agence", () => {
+          const ids = pm.response.json().vehicules.map(v => v.idVehicule);
+          pm.expect(ids).to.not.include(pm.collectionVariables.get("vehiculeId"));
+      });

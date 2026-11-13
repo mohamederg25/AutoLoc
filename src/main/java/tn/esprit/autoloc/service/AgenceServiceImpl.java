@@ -1,18 +1,25 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
+import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
 @Service
-@Primary
 public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implements IAgenceService {
 
-    public AgenceServiceImpl(IAgenceRepository agenceRepository) {
+    private final IVehiculeService vehiculeService;
+    private final IEmployeService employeService;
+
+    public AgenceServiceImpl(IAgenceRepository agenceRepository, IVehiculeService vehiculeService,
+                             IEmployeService employeService) {
         super(agenceRepository);
+        this.vehiculeService = vehiculeService;
+        this.employeService = employeService;
     }
 
     @Override
@@ -57,5 +64,33 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     public boolean hasVehicules(Long id) {
         Agence agence = findById(id);
         return agence.getVehicules() != null && !agence.getVehicules().isEmpty();
+    }
+
+    @Override
+    @Transactional
+    public Agence updateAvecEmployes(Long id, Agence agence) {
+        Agence agenceModifiee = update(id, agence);
+        for (Employe employe : agence.getEmployes()) {
+            agenceModifiee.addEmploye(employe);
+            employeService.create(employe);
+        }
+        agenceModifiee.setEffectif(agence.getEmployes().size());
+        return repository.save(agenceModifiee);
+    }
+
+    @Override
+    public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        stringBuilder.append("Id :" + agence.getIdAgence() + ", Nom : " + agence.getNom() + ", Tel : " + agence.getTelephone() + "\n");
+
+        double total = 0;
+
+        for (Vehicule vehicule : agence.getVehicules()) {
+            total += vehiculeService.calculTarif(vehicule, nbJours, offre);
+        }
+
+        stringBuilder.append("Total : " + total + "\n");
+        return stringBuilder.toString();
     }
 }

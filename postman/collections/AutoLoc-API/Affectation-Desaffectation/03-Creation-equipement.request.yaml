@@ -1,0 +1,21 @@
+$kind: http-request
+url: '{{asiApiUrl}}/equipements'
+method: POST
+order: 1200
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "libelle": "Siège bébé"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.collectionVariables.set("equipementId", pm.response.json().idEquipement);

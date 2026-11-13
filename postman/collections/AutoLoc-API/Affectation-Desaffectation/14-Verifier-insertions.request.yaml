@@ -1,0 +1,13 @@
+$kind: http-request
+url: '{{asiApiUrl}}/employes'
+method: GET
+order: 5100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Les 2 employés sont rattachés à l'agence", () => {
+          const agenceId = pm.collectionVariables.get("agenceId");
+          const employes = pm.response.json().filter(e => e.agence && e.agence.idAgence === agenceId);
+          pm.expect(employes.length).to.eql(2);
+      });

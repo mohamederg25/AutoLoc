@@ -2,14 +2,29 @@ package tn.esprit.autoloc.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.calcul.IOffreStrategy;
+import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+
+import java.util.Map;
 
 @Service
 public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> implements IVehiculeService {
 
-    public VehiculeServiceImpl(IVehiculeRepository vehiculeRepository) {
+    private final Map<String, IOffreStrategy> offres;
+    private final IAgenceRepository agenceRepository;
+    private final IEquipementRepository equipementRepository;
+
+    public VehiculeServiceImpl(IVehiculeRepository vehiculeRepository, Map<String, IOffreStrategy> offres,
+                               IAgenceRepository agenceRepository, IEquipementRepository equipementRepository) {
         super(vehiculeRepository);
+        this.offres = offres;
+        this.agenceRepository = agenceRepository;
+        this.equipementRepository = equipementRepository;
     }
 
     @Override
@@ -46,5 +61,31 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
             vehicule.getAgence().getVehicules().remove(vehicule);
         }
         repository.delete(vehicule);
+    }
+
+    @Override
+    public double calculTarif(Vehicule vehicule, int jours, VehiculeOffre offre) {
+        double tarifJournalier = vehicule.getTarifJournalier().doubleValue();
+        return offres.get(offre.name()).calculer(tarifJournalier, jours);
+    }
+
+    @Override
+    @Transactional
+    public void desaffecterAgence(Long idVehicule) {
+        findById(idVehicule).setAgence(null);
+    }
+
+    @Override
+    @Transactional
+    public void affecterAgence(Long idVehicule, Long idAgence) {
+        findById(idVehicule).setAgence(agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", String.valueOf(idAgence))));
+    }
+
+    @Override
+    @Transactional
+    public void affecterEquipement(Long idVehicule, Long idEquipement) {
+        findById(idVehicule).getEquipements().add(equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement", String.valueOf(idEquipement))));
     }
 }

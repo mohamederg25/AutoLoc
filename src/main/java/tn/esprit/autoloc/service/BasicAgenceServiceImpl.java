@@ -11,7 +11,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor // lambok
-public class BasicAgenceServiceImpl implements IAgenceService {
+public class BasicAgenceServiceImpl implements IGenericService<Agence, Long> {
 
     private final IAgenceRepository agenceRepository; // affecte mara w ma3dech nbadlo na3mlo f construct
 
@@ -67,7 +67,6 @@ public class BasicAgenceServiceImpl implements IAgenceService {
         agenceRepository.deleteById(id);
     }
 
-    @Override
     public boolean hasVehicules(Long id) {
         Agence agence = findById(id);
         return agence.getVehicules() != null && !agence.getVehicules().isEmpty();

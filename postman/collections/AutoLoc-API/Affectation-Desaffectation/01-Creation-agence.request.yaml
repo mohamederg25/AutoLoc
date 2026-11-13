@@ -1,0 +1,24 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences'
+method: POST
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "AutoLoc Lac",
+      "ville": "Tunis",
+      "adresse": "Les Berges du Lac",
+      "telephone": "71111111"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.collectionVariables.set("agenceId", pm.response.json().idAgence);
