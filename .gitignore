@@ -34,3 +34,6 @@ build/
 
 ### Claude Code ###
 .claude/
+
+### Secrets locaux (ne pas versionner) ###
+application-local.properties
