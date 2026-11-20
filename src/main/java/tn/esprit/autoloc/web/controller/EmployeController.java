@@ -3,7 +3,15 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.IEmployeService;
 
@@ -15,6 +23,8 @@ import java.util.List;
 @Tag(name = "Employés", description = "Gestion des employés")
 public class EmployeController {
 
+    private static final String ID_PATH = "/{id}";
+
     private final IEmployeService employeService;
 
     @GetMapping
@@ -22,7 +32,7 @@ public class EmployeController {
         return employeService.findAll();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ID_PATH)
     public Employe findById(@PathVariable Long id) {
         return employeService.findById(id);
     }
@@ -33,12 +43,12 @@ public class EmployeController {
         return employeService.create(employe);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ID_PATH)
     public Employe update(@PathVariable Long id, @RequestBody Employe employe) {
         return employeService.update(id, employe);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ID_PATH)
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         employeService.deleteById(id);

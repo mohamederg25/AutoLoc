@@ -1,4 +1,4 @@
 package tn.esprit.autoloc.service;
 
-public interface IGenericService<T, ID> extends IGenericReadService<T, ID>, IGenericWriteService<T, ID>, IGenericCheckService<T> {
+public interface IGenericService<T, K> extends IGenericReadService<T, K>, IGenericWriteService<T, K>, IGenericCheckService<T> {
 }

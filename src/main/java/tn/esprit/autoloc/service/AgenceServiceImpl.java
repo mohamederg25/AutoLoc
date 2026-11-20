@@ -82,7 +82,9 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
         StringBuilder stringBuilder = new StringBuilder();
 
-        stringBuilder.append("Id :" + agence.getIdAgence() + ", Nom : " + agence.getNom() + ", Tel : " + agence.getTelephone() + "\n");
+        stringBuilder.append("Id :").append(agence.getIdAgence())
+                .append(", Nom : ").append(agence.getNom())
+                .append(", Tel : ").append(agence.getTelephone()).append("\n");
 
         double total = 0;
 
@@ -90,7 +92,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
             total += vehiculeService.calculTarif(vehicule, nbJours, offre);
         }
 
-        stringBuilder.append("Total : " + total + "\n");
+        stringBuilder.append("Total : ").append(total).append("\n");
         return stringBuilder.toString();
     }
 }

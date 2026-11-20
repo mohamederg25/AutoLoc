@@ -1,6 +1,9 @@
 package tn.esprit.autoloc;
 
-public class Utils {
+public final class Utils {
+
+    private Utils() {
+    }
 
     public static boolean isNotEmpty(String value) {
         return value != null && !value.isEmpty();

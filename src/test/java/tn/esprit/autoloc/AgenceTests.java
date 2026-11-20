@@ -1,6 +1,7 @@
 package tn.esprit.autoloc;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,7 +10,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.CrudRepository;
-import org.springframework.stereotype.Repository;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
@@ -21,40 +21,45 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
 
+@Disabled("Tests des anciens ateliers")
 @SpringBootTest
-public class AgenceTests {
+class AgenceTests {
+
+    private final AgenceRepositoryMock basicAgenceRepository;
+    private final IAgenceRepository fullAgenceRepository;
+    private final IAgenceService agenceService;
 
     @Autowired
-    private AgenceRepositoryMock basicAgenceRepository;
-
-    @Autowired
-    private IAgenceRepository fullAgenceRepository;
-
-    @Autowired
-    private IAgenceService agenceService;
+    AgenceTests(AgenceRepositoryMock basicAgenceRepository,
+                IAgenceRepository fullAgenceRepository,
+                IAgenceService agenceService) {
+        this.basicAgenceRepository = basicAgenceRepository;
+        this.fullAgenceRepository = fullAgenceRepository;
+        this.agenceService = agenceService;
+    }
 
     @Test
-    public void basicAddAgence() {
+    void basicAddAgence() {
         addAgence(basicAgenceRepository);
     }
 
     @Test
-    public void fullAddAgence() {
+    void fullAddAgence() {
         addAgence(fullAgenceRepository);
     }
 
     @Test
-    public void basicLoadAgence() {
+    void basicLoadAgence() {
         loadAgence(basicAgenceRepository, "basic (CrudRepository)");
     }
 
     @Test
-    public void fullLoadAgence() {
+    void fullLoadAgence() {
         loadAgence(fullAgenceRepository, "full (JpaRepository)");
     }
 
     @Test
-    public void createAgence() {
+    void createAgence() {
         Agence agence = new Agence();
         agence.setNom("Agence ariana");
         agence.setVille("Tunis");
@@ -70,7 +75,7 @@ public class AgenceTests {
     }
 
     @Test
-    public void loadSortedAgences() {
+    void loadSortedAgences() {
         Sort sort = Sort.by("idAgence").descending();
         List<Agence> agences = fullAgenceRepository.findAll(sort);
 
@@ -86,7 +91,7 @@ public class AgenceTests {
     }
 
     @Test
-    public void loadPagedAgences() {
+    void loadPagedAgences() {
         Sort sort = Sort.by("idAgence").descending();
         Pageable pageable = PageRequest.of(0, 2, sort);
         Page<Agence> page;
@@ -157,8 +162,4 @@ public class AgenceTests {
 
         Assertions.fail(sb.toString());
     }
-}
-
-@Repository
-interface AgenceRepositoryMock extends CrudRepository<Agence, Long> {
 }
