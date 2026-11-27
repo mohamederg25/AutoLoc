@@ -17,12 +17,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
-import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.web.dto.AgenceDto;
+import tn.esprit.autoloc.web.mapper.AgenceMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("agences")
 @RequiredArgsConstructor
@@ -33,19 +33,21 @@ public class AgenceController {
 
     private final IAgenceService agenceService;
 
+    private final AgenceMapper agenceMapper;
+
     @Operation(summary = "Lister les agences")
     @ApiResponse(responseCode = "200", description = "Liste des agences")
     @GetMapping
-    public List<Agence> findAll() {
-        return agenceService.findAll();
+    public List<AgenceDto> findAll() {
+        return agenceMapper.toDtoList(agenceService.findAll());
     }
 
     @Operation(summary = "Consulter une agence")
     @ApiResponse(responseCode = "200", description = "Agence trouvée")
     @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @GetMapping(ID_PATH)
-    public Agence findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return agenceService.findById(id);
+    public AgenceDto findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+        return agenceMapper.toDto(agenceService.findById(id));
     }
 
     @Operation(summary = "Ajouter une agence")
@@ -53,8 +55,8 @@ public class AgenceController {
     @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
-        return agenceService.create(agence);
+    public AgenceDto create(@RequestBody AgenceDto agenceDto) {
+        return agenceMapper.toDto(agenceService.create(agenceMapper.toEntity(agenceDto)));
     }
 
     @Operation(summary = "Modifier une agence")
@@ -62,8 +64,8 @@ public class AgenceController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @PutMapping(ID_PATH)
-    public Agence update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Agence agence) {
-        return agenceService.update(id, agence);
+    public AgenceDto update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody AgenceDto agenceDto) {
+        return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(agenceDto)));
     }
 
     @Operation(summary = "Supprimer une agence")
@@ -76,8 +78,8 @@ public class AgenceController {
     }
 
     @PutMapping(ID_PATH + "/employes")
-    public Agence updateAvecEmployes(@PathVariable Long id, @RequestBody Agence agence) {
-        return agenceService.updateAvecEmployes(id, agence);
+    public AgenceDto updateAvecEmployes(@PathVariable Long id, @RequestBody AgenceDto agenceDto) {
+        return agenceMapper.toDto(agenceService.updateAvecEmployes(id, agenceMapper.toEntity(agenceDto)));
     }
 
     @GetMapping(ID_PATH + "/simuler")

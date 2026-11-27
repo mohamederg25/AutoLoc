@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.service.IEquipementService;
+import tn.esprit.autoloc.web.dto.EquipementDto;
+import tn.esprit.autoloc.web.mapper.EquipementMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("equipements")
 @RequiredArgsConstructor
@@ -28,25 +28,27 @@ public class EquipementController {
 
     private final IEquipementService equipementService;
 
+    private final EquipementMapper equipementMapper;
+
     @GetMapping
-    public List<Equipement> findAll() {
-        return equipementService.findAll();
+    public List<EquipementDto> findAll() {
+        return equipementMapper.toDtoList(equipementService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Equipement findById(@PathVariable Long id) {
-        return equipementService.findById(id);
+    public EquipementDto findById(@PathVariable Long id) {
+        return equipementMapper.toDto(equipementService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {
-        return equipementService.create(equipement);
+    public EquipementDto create(@RequestBody EquipementDto equipementDto) {
+        return equipementMapper.toDto(equipementService.create(equipementMapper.toEntity(equipementDto)));
     }
 
     @PutMapping(ID_PATH)
-    public Equipement update(@PathVariable Long id, @RequestBody Equipement equipement) {
-        return equipementService.update(id, equipement);
+    public EquipementDto update(@PathVariable Long id, @RequestBody EquipementDto equipementDto) {
+        return equipementMapper.toDto(equipementService.update(id, equipementMapper.toEntity(equipementDto)));
     }
 
     @DeleteMapping(ID_PATH)

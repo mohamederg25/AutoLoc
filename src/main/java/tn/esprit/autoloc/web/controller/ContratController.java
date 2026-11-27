@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.web.dto.ContratDto;
+import tn.esprit.autoloc.web.mapper.ContratMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("contrats")
 @RequiredArgsConstructor
@@ -28,25 +28,27 @@ public class ContratController {
 
     private final IContratService contratService;
 
+    private final ContratMapper contratMapper;
+
     @GetMapping
-    public List<Contrat> findAll() {
-        return contratService.findAll();
+    public List<ContratDto> findAll() {
+        return contratMapper.toDtoList(contratService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Contrat findById(@PathVariable Long id) {
-        return contratService.findById(id);
+    public ContratDto findById(@PathVariable Long id) {
+        return contratMapper.toDto(contratService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat create(@RequestBody Contrat contrat) {
-        return contratService.create(contrat);
+    public ContratDto create(@RequestBody ContratDto contratDto) {
+        return contratMapper.toDto(contratService.create(contratMapper.toEntity(contratDto)));
     }
 
     @PutMapping(ID_PATH)
-    public Contrat update(@PathVariable Long id, @RequestBody Contrat contrat) {
-        return contratService.update(id, contrat);
+    public ContratDto update(@PathVariable Long id, @RequestBody ContratDto contratDto) {
+        return contratMapper.toDto(contratService.update(id, contratMapper.toEntity(contratDto)));
     }
 
     @DeleteMapping(ID_PATH)

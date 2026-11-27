@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ReservationDto;
+import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("reservations")
 @RequiredArgsConstructor
@@ -28,25 +28,27 @@ public class ReservationController {
 
     private final IReservationService reservationService;
 
+    private final ReservationMapper reservationMapper;
+
     @GetMapping
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
+    public List<ReservationDto> findAll() {
+        return reservationMapper.toDtoList(reservationService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Reservation findById(@PathVariable Long id) {
-        return reservationService.findById(id);
+    public ReservationDto findById(@PathVariable Long id) {
+        return reservationMapper.toDto(reservationService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody Reservation reservation) {
-        return reservationService.create(reservation);
+    public ReservationDto create(@RequestBody ReservationDto reservationDto) {
+        return reservationMapper.toDto(reservationService.create(reservationMapper.toEntity(reservationDto)));
     }
 
     @PutMapping(ID_PATH)
-    public Reservation update(@PathVariable Long id, @RequestBody Reservation reservation) {
-        return reservationService.update(id, reservation);
+    public ReservationDto update(@PathVariable Long id, @RequestBody ReservationDto reservationDto) {
+        return reservationMapper.toDto(reservationService.update(id, reservationMapper.toEntity(reservationDto)));
     }
 
     @DeleteMapping(ID_PATH)

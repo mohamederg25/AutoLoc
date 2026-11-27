@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.web.dto.ClientDto;
+import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("clients")
 @RequiredArgsConstructor
@@ -28,25 +28,27 @@ public class ClientController {
 
     private final IClientService clientService;
 
+    private final ClientMapper clientMapper;
+
     @GetMapping
-    public List<Client> findAll() {
-        return clientService.findAll();
+    public List<ClientDto> findAll() {
+        return clientMapper.toDtoList(clientService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Client findById(@PathVariable Long id) {
-        return clientService.findById(id);
+    public ClientDto findById(@PathVariable Long id) {
+        return clientMapper.toDto(clientService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody Client client) {
-        return clientService.create(client);
+    public ClientDto create(@RequestBody ClientDto clientDto) {
+        return clientMapper.toDto(clientService.create(clientMapper.toEntity(clientDto)));
     }
 
     @PutMapping(ID_PATH)
-    public Client update(@PathVariable Long id, @RequestBody Client client) {
-        return clientService.update(id, client);
+    public ClientDto update(@PathVariable Long id, @RequestBody ClientDto clientDto) {
+        return clientMapper.toDto(clientService.update(id, clientMapper.toEntity(clientDto)));
     }
 
     @DeleteMapping(ID_PATH)

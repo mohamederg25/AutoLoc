@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
+import tn.esprit.autoloc.web.dto.MaintenanceDto;
+import tn.esprit.autoloc.web.mapper.MaintenanceMapper;
 
 import java.util.List;
 
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("maintenances")
 @RequiredArgsConstructor
@@ -28,25 +28,27 @@ public class MaintenanceController {
 
     private final IMaintenanceService maintenanceService;
 
+    private final MaintenanceMapper maintenanceMapper;
+
     @GetMapping
-    public List<Maintenance> findAll() {
-        return maintenanceService.findAll();
+    public List<MaintenanceDto> findAll() {
+        return maintenanceMapper.toDtoList(maintenanceService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Maintenance findById(@PathVariable Long id) {
-        return maintenanceService.findById(id);
+    public MaintenanceDto findById(@PathVariable Long id) {
+        return maintenanceMapper.toDto(maintenanceService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody Maintenance maintenance) {
-        return maintenanceService.create(maintenance);
+    public MaintenanceDto create(@RequestBody MaintenanceDto maintenanceDto) {
+        return maintenanceMapper.toDto(maintenanceService.create(maintenanceMapper.toEntity(maintenanceDto)));
     }
 
     @PutMapping(ID_PATH)
-    public Maintenance update(@PathVariable Long id, @RequestBody Maintenance maintenance) {
-        return maintenanceService.update(id, maintenance);
+    public MaintenanceDto update(@PathVariable Long id, @RequestBody MaintenanceDto maintenanceDto) {
+        return maintenanceMapper.toDto(maintenanceService.update(id, maintenanceMapper.toEntity(maintenanceDto)));
     }
 
     @DeleteMapping(ID_PATH)
