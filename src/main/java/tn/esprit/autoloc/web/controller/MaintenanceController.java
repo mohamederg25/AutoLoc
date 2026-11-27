@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IMaintenanceService;
-import tn.esprit.autoloc.web.dto.MaintenanceDto;
+import tn.esprit.autoloc.web.dto.MaintenanceDTO;
 import tn.esprit.autoloc.web.mapper.MaintenanceMapper;
 
 import java.util.List;
@@ -32,24 +32,24 @@ public class MaintenanceController {
     private final MaintenanceMapper maintenanceMapper;
 
     @GetMapping
-    public List<MaintenanceDto> findAll() {
+    public List<MaintenanceDTO> findAll() {
         return maintenanceMapper.toDtoList(maintenanceService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public MaintenanceDto findById(@PathVariable Long id) {
+    public MaintenanceDTO findById(@PathVariable Long id) {
         return maintenanceMapper.toDto(maintenanceService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public MaintenanceDto create(@Valid @RequestBody MaintenanceDto maintenanceDto) {
-        return maintenanceMapper.toDto(maintenanceService.create(maintenanceMapper.toEntity(maintenanceDto)));
+    public MaintenanceDTO create(@Valid @RequestBody MaintenanceDTO maintenanceDto) {
+        return maintenanceMapper.toDto(maintenanceService.create(maintenanceMapper.fromDto(maintenanceDto)));
     }
 
     @PutMapping(ID_PATH)
-    public MaintenanceDto update(@PathVariable Long id, @Valid @RequestBody MaintenanceDto maintenanceDto) {
-        return maintenanceMapper.toDto(maintenanceService.update(id, maintenanceMapper.toEntity(maintenanceDto)));
+    public MaintenanceDTO update(@PathVariable Long id, @Valid @RequestBody MaintenanceDTO maintenanceDto) {
+        return maintenanceMapper.toDto(maintenanceService.update(id, maintenanceMapper.fromDto(maintenanceDto)));
     }
 
     @DeleteMapping(ID_PATH)

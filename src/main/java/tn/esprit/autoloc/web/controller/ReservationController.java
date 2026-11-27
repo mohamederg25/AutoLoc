@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IReservationService;
-import tn.esprit.autoloc.web.dto.ReservationDto;
+import tn.esprit.autoloc.web.dto.ReservationDTO;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
@@ -32,24 +32,24 @@ public class ReservationController {
     private final ReservationMapper reservationMapper;
 
     @GetMapping
-    public List<ReservationDto> findAll() {
+    public List<ReservationDTO> findAll() {
         return reservationMapper.toDtoList(reservationService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public ReservationDto findById(@PathVariable Long id) {
+    public ReservationDTO findById(@PathVariable Long id) {
         return reservationMapper.toDto(reservationService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReservationDto create(@Valid @RequestBody ReservationDto reservationDto) {
-        return reservationMapper.toDto(reservationService.create(reservationMapper.toEntity(reservationDto)));
+    public ReservationDTO create(@Valid @RequestBody ReservationDTO reservationDto) {
+        return reservationMapper.toDto(reservationService.create(reservationMapper.fromDto(reservationDto)));
     }
 
     @PutMapping(ID_PATH)
-    public ReservationDto update(@PathVariable Long id, @Valid @RequestBody ReservationDto reservationDto) {
-        return reservationMapper.toDto(reservationService.update(id, reservationMapper.toEntity(reservationDto)));
+    public ReservationDTO update(@PathVariable Long id, @Valid @RequestBody ReservationDTO reservationDto) {
+        return reservationMapper.toDto(reservationService.update(id, reservationMapper.fromDto(reservationDto)));
     }
 
     @DeleteMapping(ID_PATH)

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IContratService;
-import tn.esprit.autoloc.web.dto.ContratDto;
+import tn.esprit.autoloc.web.dto.ContratDTO;
 import tn.esprit.autoloc.web.mapper.ContratMapper;
 
 import java.util.List;
@@ -32,24 +32,24 @@ public class ContratController {
     private final ContratMapper contratMapper;
 
     @GetMapping
-    public List<ContratDto> findAll() {
+    public List<ContratDTO> findAll() {
         return contratMapper.toDtoList(contratService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public ContratDto findById(@PathVariable Long id) {
+    public ContratDTO findById(@PathVariable Long id) {
         return contratMapper.toDto(contratService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ContratDto create(@Valid @RequestBody ContratDto contratDto) {
-        return contratMapper.toDto(contratService.create(contratMapper.toEntity(contratDto)));
+    public ContratDTO create(@Valid @RequestBody ContratDTO contratDto) {
+        return contratMapper.toDto(contratService.create(contratMapper.fromDto(contratDto)));
     }
 
     @PutMapping(ID_PATH)
-    public ContratDto update(@PathVariable Long id, @Valid @RequestBody ContratDto contratDto) {
-        return contratMapper.toDto(contratService.update(id, contratMapper.toEntity(contratDto)));
+    public ContratDTO update(@PathVariable Long id, @Valid @RequestBody ContratDTO contratDto) {
+        return contratMapper.toDto(contratService.update(id, contratMapper.fromDto(contratDto)));
     }
 
     @DeleteMapping(ID_PATH)

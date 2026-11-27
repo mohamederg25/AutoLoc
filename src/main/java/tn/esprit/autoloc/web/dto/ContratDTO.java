@@ -16,7 +16,7 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ContratDto {
+public class ContratDTO {
 
     private Long idContrat;
 
@@ -31,5 +31,5 @@ public class ContratDto {
     private boolean valide;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Set<PaiementDto> paiements = new HashSet<>();
+    private Set<PaiementDTO> paiements = new HashSet<>();
 }

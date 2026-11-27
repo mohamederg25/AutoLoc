@@ -20,7 +20,7 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-public class VehiculeDto {
+public class VehiculeDTO {
 
     private Long idVehicule;
 
@@ -53,5 +53,5 @@ public class VehiculeDto {
     private Long idAgence;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Set<EquipementDto> equipements = new HashSet<>();
+    private Set<EquipementDTO> equipements = new HashSet<>();
 }

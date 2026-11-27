@@ -1,5 +1,5 @@
 $kind: http-request
-url: '{{asiApiUrl}}/agences/{{agenceId}}/employes'
+url: '{{asiApiUrl}}/agences/updateAvecNvEmployes/{{agenceId}}'
 method: PUT
 order: 5000
 headers:

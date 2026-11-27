@@ -11,7 +11,7 @@ import tn.esprit.autoloc.domain.RoleEmploye;
 @Getter
 @Setter
 @NoArgsConstructor
-public class EmployeDto {
+public class EmployeDTO {
 
     private Long idEmploye;
 

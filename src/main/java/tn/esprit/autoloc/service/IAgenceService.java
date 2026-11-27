@@ -6,5 +6,5 @@ public interface IAgenceService extends IGenericService<Agence, Long>, IAgenceSi
 
     boolean hasVehicules(Long id);
 
-    Agence updateAvecEmployes(Long id, Agence agence);
+    Agence updateAvecNvEmployes(Long id, Agence agence);
 }

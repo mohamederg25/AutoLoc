@@ -68,7 +68,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
 
     @Override
     @Transactional
-    public Agence updateAvecEmployes(Long id, Agence agence) {
+    public Agence updateAvecNvEmployes(Long id, Agence agence) {
         Agence agenceModifiee = update(id, agence);
         for (Employe employe : agence.getEmployes()) {
             agenceModifiee.addEmploye(employe);

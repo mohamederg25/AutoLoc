@@ -3,32 +3,32 @@ package tn.esprit.autoloc.web.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.web.dto.AgenceAvecEmployesDto;
-import tn.esprit.autoloc.web.dto.AgenceDto;
+import tn.esprit.autoloc.web.dto.AgenceAvecEmployesDTO;
+import tn.esprit.autoloc.web.dto.AgenceDTO;
 
 import java.util.List;
 
 @Mapper(componentModel = "spring", uses = EmployeMapper.class)
-public interface AgenceMapper extends GenericMapper<Agence, AgenceDto> {
+public interface AgenceMapper extends GenericMapper<Agence, AgenceDTO> {
 
     @Override
-    AgenceDto toDto(Agence entity);
+    AgenceDTO toDto(Agence entity);
 
     @Override
     @Mapping(target = "idAgence", ignore = true)
     @Mapping(target = "effectif", ignore = true)
     @Mapping(target = "vehicules", ignore = true)
     @Mapping(target = "employes", ignore = true)
-    Agence toEntity(AgenceDto dto);
+    Agence fromDto(AgenceDTO dto);
 
     @Override
-    List<AgenceDto> toDtoList(List<Agence> agences);
+    List<AgenceDTO> toDtoList(List<Agence> agences);
 
     @Override
-    List<Agence> toEntityList(List<AgenceDto> agenceDtos);
+    List<Agence> fromDtoList(List<AgenceDTO> agenceDtos);
 
     @Mapping(target = "idAgence", ignore = true)
     @Mapping(target = "effectif", ignore = true)
     @Mapping(target = "vehicules", ignore = true)
-    Agence avecEmployesToEntity(AgenceAvecEmployesDto dto);
+    Agence fromDto(AgenceAvecEmployesDTO dto);
 }

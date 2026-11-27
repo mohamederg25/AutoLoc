@@ -12,9 +12,9 @@ public interface GenericMapper<E, D> {
 
     D toDto(E entity);
 
-    E toEntity(D dto);
+    E fromDto(D dto);
 
     List<D> toDtoList(List<E> entities);
 
-    List<E> toEntityList(List<D> dtos);
+    List<E> fromDtoList(List<D> dtos);
 }

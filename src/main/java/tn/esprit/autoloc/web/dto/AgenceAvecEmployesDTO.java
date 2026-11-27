@@ -9,11 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Agence accompagnée des employés à lui ajouter (PUT /agences/{id}/employes).
+ * Agence accompagnée des employés à lui ajouter (PUT /agences/updateAvecNvEmployes/{id}).
  */
 @Getter
 @Setter
 @NoArgsConstructor
-public class AgenceAvecEmployesDto extends AgenceDto {
-    private List<@Valid EmployeDto> employes = new ArrayList<>();
+public class AgenceAvecEmployesDTO extends AgenceDTO {
+    private List<@Valid EmployeDTO> employes = new ArrayList<>();
 }

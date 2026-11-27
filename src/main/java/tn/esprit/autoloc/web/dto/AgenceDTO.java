@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class AgenceDto {
+public class AgenceDTO {
     private String nom;
     private String ville;
     private String adresse;

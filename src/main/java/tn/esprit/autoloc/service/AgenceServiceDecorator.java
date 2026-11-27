@@ -47,8 +47,8 @@ public abstract class AgenceServiceDecorator implements IAgenceService {
     }
 
     @Override
-    public Agence updateAvecEmployes(Long id, Agence agence) {
-        return agenceService.updateAvecEmployes(id, agence);
+    public Agence updateAvecNvEmployes(Long id, Agence agence) {
+        return agenceService.updateAvecNvEmployes(id, agence);
     }
 
     @Override

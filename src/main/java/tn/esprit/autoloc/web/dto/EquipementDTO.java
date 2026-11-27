@@ -9,7 +9,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class EquipementDto {
+public class EquipementDTO {
 
     private Long idEquipement;
 

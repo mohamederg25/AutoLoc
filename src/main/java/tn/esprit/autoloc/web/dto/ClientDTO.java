@@ -14,7 +14,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ClientDto {
+public class ClientDTO {
 
     private Long idClient;
 

@@ -165,7 +165,7 @@ class AgenceServiceImplTest {
         when(agenceRepository.findById(1L)).thenReturn(Optional.of(existing));
         when(agenceRepository.save(existing)).thenReturn(existing);
 
-        Agence result = agenceService.updateAvecEmployes(1L, agence);
+        Agence result = agenceService.updateAvecNvEmployes(1L, agence);
 
         assertSame(existing, result);
         assertEquals(2, result.getEffectif());

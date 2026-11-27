@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
-public class PaiementDto {
+public class PaiementDTO {
 
     private Long idPaiement;
 

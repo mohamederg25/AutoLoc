@@ -3,16 +3,16 @@ package tn.esprit.autoloc.web.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import tn.esprit.autoloc.domain.Paiement;
-import tn.esprit.autoloc.web.dto.PaiementDto;
+import tn.esprit.autoloc.web.dto.PaiementDTO;
 
 @Mapper(componentModel = "spring", uses = ReferenceMapper.class)
-public interface PaiementMapper extends GenericMapper<Paiement, PaiementDto> {
+public interface PaiementMapper extends GenericMapper<Paiement, PaiementDTO> {
 
     @Override
     @Mapping(target = "idContrat", source = "contrat.idContrat")
-    PaiementDto toDto(Paiement entity);
+    PaiementDTO toDto(Paiement entity);
 
     @Override
     @Mapping(target = "contrat", source = "idContrat")
-    Paiement toEntity(PaiementDto dto);
+    Paiement fromDto(PaiementDTO dto);
 }

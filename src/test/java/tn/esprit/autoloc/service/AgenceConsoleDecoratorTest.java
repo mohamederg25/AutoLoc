@@ -104,8 +104,8 @@ class AgenceConsoleDecoratorTest {
 
     @Test
     void updateAvecEmployesShouldDelegateToService() {
-        when(agenceService.updateAvecEmployes(1L, agence)).thenReturn(agence);
+        when(agenceService.updateAvecNvEmployes(1L, agence)).thenReturn(agence);
 
-        assertSame(agence, decorator.updateAvecEmployes(1L, agence));
+        assertSame(agence, decorator.updateAvecNvEmployes(1L, agence));
     }
 }

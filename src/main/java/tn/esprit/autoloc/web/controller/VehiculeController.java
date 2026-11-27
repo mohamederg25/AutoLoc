@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IVehiculeService;
-import tn.esprit.autoloc.web.dto.VehiculeDto;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.List;
@@ -32,24 +32,24 @@ public class VehiculeController {
     private final VehiculeMapper vehiculeMapper;
 
     @GetMapping
-    public List<VehiculeDto> findAll() {
+    public List<VehiculeDTO> findAll() {
         return vehiculeMapper.toDtoList(vehiculeService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public VehiculeDto findById(@PathVariable Long id) {
+    public VehiculeDTO findById(@PathVariable Long id) {
         return vehiculeMapper.toDto(vehiculeService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public VehiculeDto create(@Valid @RequestBody VehiculeDto vehiculeDto) {
-        return vehiculeMapper.toDto(vehiculeService.create(vehiculeMapper.toEntity(vehiculeDto)));
+    public VehiculeDTO create(@Valid @RequestBody VehiculeDTO vehiculeDto) {
+        return vehiculeMapper.toDto(vehiculeService.create(vehiculeMapper.fromDto(vehiculeDto)));
     }
 
     @PutMapping(ID_PATH)
-    public VehiculeDto update(@PathVariable Long id, @Valid @RequestBody VehiculeDto vehiculeDto) {
-        return vehiculeMapper.toDto(vehiculeService.update(id, vehiculeMapper.toEntity(vehiculeDto)));
+    public VehiculeDTO update(@PathVariable Long id, @Valid @RequestBody VehiculeDTO vehiculeDto) {
+        return vehiculeMapper.toDto(vehiculeService.update(id, vehiculeMapper.fromDto(vehiculeDto)));
     }
 
     @DeleteMapping(ID_PATH)
