@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -55,7 +56,7 @@ public class AgenceController {
     @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AgenceDto create(@RequestBody AgenceDto agenceDto) {
+    public AgenceDto create(@Valid @RequestBody AgenceDto agenceDto) {
         return agenceMapper.toDto(agenceService.create(agenceMapper.toEntity(agenceDto)));
     }
 
@@ -64,7 +65,7 @@ public class AgenceController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @PutMapping(ID_PATH)
-    public AgenceDto update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody AgenceDto agenceDto) {
+    public AgenceDto update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody AgenceDto agenceDto) {
         return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(agenceDto)));
     }
 
@@ -78,7 +79,7 @@ public class AgenceController {
     }
 
     @PutMapping(ID_PATH + "/employes")
-    public AgenceDto updateAvecEmployes(@PathVariable Long id, @RequestBody AgenceDto agenceDto) {
+    public AgenceDto updateAvecEmployes(@PathVariable Long id, @Valid @RequestBody AgenceDto agenceDto) {
         return agenceMapper.toDto(agenceService.updateAvecEmployes(id, agenceMapper.toEntity(agenceDto)));
     }
 

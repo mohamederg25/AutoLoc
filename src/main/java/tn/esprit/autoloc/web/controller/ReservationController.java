@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,12 +43,12 @@ public class ReservationController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReservationDto create(@RequestBody ReservationDto reservationDto) {
+    public ReservationDto create(@Valid @RequestBody ReservationDto reservationDto) {
         return reservationMapper.toDto(reservationService.create(reservationMapper.toEntity(reservationDto)));
     }
 
     @PutMapping(ID_PATH)
-    public ReservationDto update(@PathVariable Long id, @RequestBody ReservationDto reservationDto) {
+    public ReservationDto update(@PathVariable Long id, @Valid @RequestBody ReservationDto reservationDto) {
         return reservationMapper.toDto(reservationService.update(id, reservationMapper.toEntity(reservationDto)));
     }
 
