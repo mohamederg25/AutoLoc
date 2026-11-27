@@ -7,7 +7,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,11 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.service.IAgenceService;
-import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.web.dto.AgenceAvecEmployesDTO;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
 import tn.esprit.autoloc.web.mapper.AgenceMapper;
 
@@ -59,15 +55,9 @@ public class AgenceController {
     @ApiResponse(responseCode = "201", description = "Agence créée")
     @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
-    public ResponseEntity<AgenceDTO> create(@Valid @RequestBody AgenceDTO agenceDto) {
-        Agence agence = agenceService.create(agenceMapper.fromDto(agenceDto));
-        // l'identifiant n'est pas dans le DTO : il est renvoyé dans l'en-tête Location
-        return ResponseEntity
-                .created(ServletUriComponentsBuilder.fromCurrentRequest()
-                        .path(ID_PATH)
-                        .buildAndExpand(agence.getIdAgence())
-                        .toUri())
-                .body(agenceMapper.toDto(agence));
+    @ResponseStatus(HttpStatus.CREATED)
+    public AgenceDTO create(@Valid @RequestBody AgenceDTO agence) {
+        return agenceMapper.toDto(agenceService.create(agenceMapper.fromDto(agence)));
     }
 
     @Operation(summary = "Modifier une agence")
@@ -75,8 +65,8 @@ public class AgenceController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @PutMapping(ID_PATH)
-    public AgenceDTO update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody AgenceDTO agenceDto) {
-        return agenceMapper.toDto(agenceService.update(id, agenceMapper.fromDto(agenceDto)));
+    public AgenceDTO update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody AgenceDTO agence) {
+        return agenceMapper.toDto(agenceService.update(id, agenceMapper.fromDto(agence)));
     }
 
     @Operation(summary = "Supprimer une agence")
@@ -89,7 +79,7 @@ public class AgenceController {
     }
 
     @PutMapping("/updateAvecNvEmployes" + ID_PATH)
-    public AgenceDTO updateAvecNvEmployes(@PathVariable Long id, @Valid @RequestBody AgenceAvecEmployesDTO agence) {
+    public AgenceDTO updateAvecNvEmployes(@PathVariable Long id, @Valid @RequestBody AgenceDTO agence) {
         return agenceMapper.toDto(agenceService.updateAvecNvEmployes(id, agenceMapper.fromDto(agence)));
     }
 

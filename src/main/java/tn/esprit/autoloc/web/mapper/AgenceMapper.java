@@ -3,12 +3,11 @@ package tn.esprit.autoloc.web.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.web.dto.AgenceAvecEmployesDTO;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = EmployeMapper.class)
+@Mapper(componentModel = "spring")
 public interface AgenceMapper extends GenericMapper<Agence, AgenceDTO> {
 
     @Override
@@ -26,9 +25,4 @@ public interface AgenceMapper extends GenericMapper<Agence, AgenceDTO> {
 
     @Override
     List<Agence> fromDtoList(List<AgenceDTO> agenceDtos);
-
-    @Mapping(target = "idAgence", ignore = true)
-    @Mapping(target = "effectif", ignore = true)
-    @Mapping(target = "vehicules", ignore = true)
-    Agence fromDto(AgenceAvecEmployesDTO dto);
 }
