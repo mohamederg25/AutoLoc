@@ -1,5 +1,5 @@
 $kind: http-request
-url: '{{asiApiUrl}}/agences/{{agenceId}}'
+url: '{{asiApiUrl}}/vehicules/{{vehiculeId}}'
 method: GET
 order: 2100
 scripts:
@@ -7,6 +7,5 @@ scripts:
     language: text/javascript
     code: |-
       pm.test("Le véhicule appartient à l'agence", () => {
-          const ids = pm.response.json().vehicules.map(v => v.idVehicule);
-          pm.expect(ids).to.include(pm.collectionVariables.get("vehiculeId"));
+          pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get("agenceId")));
       });

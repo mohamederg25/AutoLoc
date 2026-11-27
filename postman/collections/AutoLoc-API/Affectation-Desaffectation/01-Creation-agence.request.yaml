@@ -21,4 +21,4 @@ scripts:
       pm.test("Statut 201", () => {
           pm.response.to.have.status(201);
       });
-      pm.collectionVariables.set("agenceId", pm.response.json().idAgence);
+      pm.collectionVariables.set("agenceId", Number(pm.response.headers.get("Location").split("/").pop()));

@@ -19,10 +19,10 @@ scripts:
   - type: afterResponse
     language: text/javascript
     code: |-
-      pm.test("Statut 400", () => {
-          pm.response.to.have.status(400);
+      pm.test("Statut 201 : l'identifiant envoyé est ignoré (absent du DTO)", () => {
+          pm.response.to.have.status(201);
       });
 
-      pm.test("Message d'erreur", () => {
-          pm.expect(pm.response.json().message).to.include("identifiant");
+      pm.test("Identifiant généré différent de celui envoyé", () => {
+          pm.expect(Number(pm.response.headers.get("Location").split("/").pop())).to.not.eql(1);
       });

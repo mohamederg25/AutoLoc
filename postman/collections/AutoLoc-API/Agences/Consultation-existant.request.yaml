@@ -10,6 +10,6 @@ scripts:
           pm.response.to.have.status(200);
       });
 
-      pm.test("Bon identifiant", () => {
-          pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get("agenceId")));
+      pm.test("Agence renvoyée", () => {
+          pm.expect(pm.response.json().nom).to.eql("AutoLoc Centre");
       });

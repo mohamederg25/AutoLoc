@@ -8,6 +8,6 @@ scripts:
     code: |-
       pm.test("Les 2 employés sont rattachés à l'agence", () => {
           const agenceId = pm.collectionVariables.get("agenceId");
-          const employes = pm.response.json().filter(e => e.idAgence === agenceId);
+          const employes = pm.response.json().filter(e => e.idAgence === Number(agenceId));
           pm.expect(employes.length).to.eql(2);
       });

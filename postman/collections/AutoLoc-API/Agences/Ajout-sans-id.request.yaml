@@ -22,8 +22,8 @@ scripts:
           pm.response.to.have.status(201);
       });
 
-      pm.test("Identifiant généré", () => {
-          const agenceId = pm.response.json().idAgence;
+      pm.test("Identifiant généré (en-tête Location)", () => {
+          const agenceId = Number(pm.response.headers.get("Location").split("/").pop());
           pm.expect(agenceId).to.be.a("number");
           pm.collectionVariables.set("agenceId", agenceId);
       });
