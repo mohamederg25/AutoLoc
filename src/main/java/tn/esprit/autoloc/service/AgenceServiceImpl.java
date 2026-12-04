@@ -90,10 +90,10 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     public Agence findByNom(String nom) {
         List<Agence> list = getRepository().findByNom(nom);
         if (list.isEmpty()) {
-            throw new ResourceNotFoundException(getEntityName(), "nom", nom);
+            throw new ResourceNotFoundException(getEntityName(), "Nom", nom);
         }
         if (list.size() > 1) {
-            throw new MultipleChoicesException(getEntityName(), "nom", nom);
+            throw new MultipleChoicesException(getEntityName(), "Nom", nom);
         }
         return list.get(0);
     }

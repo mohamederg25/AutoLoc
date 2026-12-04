@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 LocalDateTime.now(ZoneId.systemDefault()),
                 HttpStatus.MULTIPLE_CHOICES.value(),
-                "Multiple Choices",
+                "Multi Choices",
                 ex.getMessage(),
                 request.getRequestURI()
         );
@@ -108,5 +108,6 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
 }
 
