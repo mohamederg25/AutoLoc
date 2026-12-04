@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IVehiculeService;
@@ -74,8 +75,8 @@ public class VehiculeController {
         vehiculeService.affecterEquipement(idVehicule, idEquipement);
     }
 
-    @GetMapping("/tarif/{tarifJournalier}")
-    public List<VehiculeDTO> findByTarifJournalierGreaterThanEqual(@PathVariable BigDecimal tarifJournalier) {
+    @PostMapping("/findByTarif")
+    public List<VehiculeDTO> findByTarifJournalierGreaterThanEqual(@RequestParam BigDecimal tarifJournalier) {
         return vehiculeMapper.toDtoList(vehiculeService.findByTarifJournalierGreaterThanEqual(tarifJournalier));
     }
 }

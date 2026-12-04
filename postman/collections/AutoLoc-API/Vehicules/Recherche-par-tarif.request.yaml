@@ -1,4 +1,10 @@
 $kind: http-request
-url: '{{asiApiUrl}}/vehicules/tarif/100'
-method: GET
+url: '{{asiApiUrl}}/vehicules/findByTarif'
+method: POST
 order: 9100
+body:
+  type: formdata
+  content:
+    - key: tarifJournalier
+      type: text
+      value: '100'
