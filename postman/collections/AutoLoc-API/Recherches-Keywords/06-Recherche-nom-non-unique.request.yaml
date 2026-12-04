@@ -1,0 +1,11 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/nom/{{nomDouble}}'
+method: GET
+order: 6000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 300", () => {
+          pm.response.to.have.status(300);
+      });

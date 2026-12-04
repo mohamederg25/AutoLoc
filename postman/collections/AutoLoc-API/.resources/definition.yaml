@@ -8,3 +8,5 @@ variables:
   maintenanceId: ""
   reservationId: ""
   contratId: ""
+  nomUnique: ""
+  nomDouble: ""

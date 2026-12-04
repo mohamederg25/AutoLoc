@@ -1,0 +1,27 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences'
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "{{nomDouble}}",
+      "ville": "Sousse",
+      "adresse": "Avenue {{nomDouble}}",
+      "telephone": "73000000"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      pm.collectionVariables.set("nomDouble", "Double" + Date.now());
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });

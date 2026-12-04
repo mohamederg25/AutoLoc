@@ -1,0 +1,23 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences'
+method: POST
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "{{nomDouble}}",
+      "ville": "Sfax",
+      "adresse": "Route {{nomDouble}}",
+      "telephone": "74000000"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Statut 201", () => {
+          pm.response.to.have.status(201);
+      });
