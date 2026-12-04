@@ -1,6 +1,9 @@
 $kind: http-request
-url: '{{asiApiUrl}}/agences/nom/AgenceInexistante'
-method: GET
+url: '{{asiApiUrl}}/agences/findByNom?nom=AgenceInexistante'
+method: POST
+queryParams:
+  - key: nom
+    value: 'AgenceInexistante'
 order: 5000
 scripts:
   - type: afterResponse
