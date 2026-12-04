@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
@@ -17,16 +16,18 @@ import java.util.List;
 @Service
 public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implements IAgenceService {
 
-    private final IAgenceRepository agenceRepository;
     private final IVehiculeService vehiculeService;
     private final IEmployeService employeService;
 
     public AgenceServiceImpl(IAgenceRepository agenceRepository, IVehiculeService vehiculeService,
                              IEmployeService employeService) {
         super(agenceRepository);
-        this.agenceRepository = agenceRepository;
         this.vehiculeService = vehiculeService;
         this.employeService = employeService;
+    }
+
+    private IAgenceRepository getRepository() {
+        return (IAgenceRepository) repository;
     }
 
     @Override
@@ -87,17 +88,19 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
 
     @Override
     public Agence findByNom(String nom) {
-        try {
-            return agenceRepository.findByNom(nom)
-                    .orElseThrow(() -> new ResourceNotFoundException(getEntityName(), "nom", nom));
-        } catch (IncorrectResultSizeDataAccessException e) {
+        List<Agence> list = getRepository().findByNom(nom);
+        if (list.isEmpty()) {
+            throw new ResourceNotFoundException(getEntityName(), "nom", nom);
+        }
+        if (list.size() > 1) {
             throw new MultipleChoicesException(getEntityName(), "nom", nom);
         }
+        return list.get(0);
     }
 
     @Override
     public List<Agence> findByAdresseContaining(String adresse) {
-        return agenceRepository.findByAdresseContaining(adresse);
+        return getRepository().findByAdresseContaining(adresse);
     }
 
     @Override
