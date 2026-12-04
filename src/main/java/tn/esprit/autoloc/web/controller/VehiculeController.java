@@ -79,4 +79,30 @@ public class VehiculeController {
     public List<VehiculeDTO> findByTarifJournalierGreaterThanEqual(@RequestParam BigDecimal tarifJournalier) {
         return vehiculeMapper.toDtoList(vehiculeService.findByTarifJournalierGreaterThanEqual(tarifJournalier));
     }
+
+    @PostMapping("/findByImmatriculation")
+    public VehiculeDTO findByImmatriculation(@RequestParam String immatriculation) {
+        return vehiculeMapper.toDto(vehiculeService.findByImmatriculation(immatriculation));
+    }
+
+    @PostMapping("/findByEffectifAgence")
+    public List<VehiculeDTO> findByEffectifAgence(@RequestParam int effectif) {
+        return vehiculeMapper.toDtoList(vehiculeService.findByEffectifAgence(effectif));
+    }
+
+    @GetMapping("/marques")
+    public List<String> findMarques() {
+        return vehiculeService.findMarques();
+    }
+
+    @GetMapping("/aboveAverageTarif")
+    public List<VehiculeDTO> findAboveAverageTarif() {
+        return vehiculeMapper.toDtoList(vehiculeService.findAboveAverageTarif());
+    }
+
+    @PostMapping("/ajouterParDefaut")
+    @ResponseStatus(HttpStatus.CREATED)
+    public int ajouterVehiculeParDefaut() {
+        return vehiculeService.ajouterVehiculeParDefaut();
+    }
 }

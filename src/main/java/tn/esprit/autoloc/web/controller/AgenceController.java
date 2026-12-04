@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
+import tn.esprit.autoloc.repository.AgenceNbVehiculesDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
 import tn.esprit.autoloc.web.mapper.AgenceMapper;
@@ -93,6 +94,11 @@ public class AgenceController {
                           @RequestParam int jours,
                           @RequestParam VehiculeOffre offre) {
         return agenceService.simuler(agenceService.findById(id), jours, offre);
+    }
+
+    @GetMapping("/nbVehicules")
+    public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
+        return agenceService.findAgencesAvecNbVehicules();
     }
 
     @PostMapping("/findByNom")

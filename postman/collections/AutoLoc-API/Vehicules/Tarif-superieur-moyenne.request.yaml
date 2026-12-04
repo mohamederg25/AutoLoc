@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/aboveAverageTarif'
+method: GET
+order: 9600

@@ -1,0 +1,10 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/findByEffectifAgence'
+method: POST
+order: 9400
+body:
+  type: formdata
+  content:
+    - key: effectif
+      type: text
+      value: '1'

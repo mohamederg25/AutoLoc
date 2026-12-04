@@ -9,6 +9,7 @@ import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.AgenceNbVehiculesDTO;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
 import java.util.List;
@@ -101,6 +102,11 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     @Override
     public List<Agence> findByAdresseContaining(String adresse) {
         return getRepository().findByAdresseContaining(adresse);
+    }
+
+    @Override
+    public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
+        return getRepository().retrieveAgencesAvecNbVehicules();
     }
 
     @Override

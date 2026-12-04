@@ -1,0 +1,10 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/findByImmatriculation'
+method: POST
+order: 9300
+body:
+  type: formdata
+  content:
+    - key: immatriculation
+      type: text
+      value: 'XXX'

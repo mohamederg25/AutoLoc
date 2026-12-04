@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{asiApiUrl}}/contrats/anneeEnCours'
+method: GET
+order: 9100

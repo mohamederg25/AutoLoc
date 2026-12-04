@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/ajouterParDefaut'
+method: POST
+order: 9700

@@ -17,7 +17,6 @@ import java.util.Map;
 @Service
 public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> implements IVehiculeService {
 
-    private final IVehiculeRepository vehiculeRepository;
     private final Map<String, IOffreStrategy> offres;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
@@ -25,10 +24,13 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
     public VehiculeServiceImpl(IVehiculeRepository vehiculeRepository, Map<String, IOffreStrategy> offres,
                                IAgenceRepository agenceRepository, IEquipementRepository equipementRepository) {
         super(vehiculeRepository);
-        this.vehiculeRepository = vehiculeRepository;
         this.offres = offres;
         this.agenceRepository = agenceRepository;
         this.equipementRepository = equipementRepository;
+    }
+
+    private IVehiculeRepository getRepository() {
+        return (IVehiculeRepository) repository;
     }
 
     @Override
@@ -95,6 +97,33 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
 
     @Override
     public List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarifJournalier) {
-        return vehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarifJournalier);
+        return getRepository().findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarifJournalier);
+    }
+
+    @Override
+    public Vehicule findByImmatriculation(String immatriculation) {
+        return getRepository().retrieveVehiculeByImmatriculation(immatriculation)
+                .orElseThrow(() -> new ResourceNotFoundException(getEntityName(), "Immatriculation", immatriculation));
+    }
+
+    @Override
+    public List<Vehicule> findByEffectifAgence(int effectif) {
+        return getRepository().retrieveVehiculesByEffectifAgence(effectif);
+    }
+
+    @Override
+    public List<String> findMarques() {
+        return getRepository().retrieveMarques();
+    }
+
+    @Override
+    public List<Vehicule> findAboveAverageTarif() {
+        return getRepository().retrieveVehiculesAboveAverageTarif();
+    }
+
+    @Override
+    @Transactional
+    public int ajouterVehiculeParDefaut() {
+        return getRepository().insertVehiculeParDefaut();
     }
 }

@@ -1,0 +1,4 @@
+$kind: http-request
+url: '{{asiApiUrl}}/vehicules/marques'
+method: GET
+order: 9500
