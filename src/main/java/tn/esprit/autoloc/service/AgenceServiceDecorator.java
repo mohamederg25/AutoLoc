@@ -52,6 +52,16 @@ public abstract class AgenceServiceDecorator implements IAgenceService {
     }
 
     @Override
+    public Agence findByNom(String nom) {
+        return agenceService.findByNom(nom);
+    }
+
+    @Override
+    public List<Agence> findByAdresseContaining(String adresse) {
+        return agenceService.findByAdresseContaining(adresse);
+    }
+
+    @Override
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
         return agenceService.simuler(agence, nbJours, offre);
     }

@@ -17,6 +17,7 @@ import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -71,5 +72,10 @@ public class VehiculeController {
     @PutMapping("/{idVehicule}/equipements/{idEquipement}")
     public void affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
+
+    @GetMapping("/tarif/{tarifJournalier}")
+    public List<VehiculeDTO> findByTarifJournalierGreaterThanEqual(@PathVariable BigDecimal tarifJournalier) {
+        return vehiculeMapper.toDtoList(vehiculeService.findByTarifJournalierGreaterThanEqual(tarifJournalier));
     }
 }

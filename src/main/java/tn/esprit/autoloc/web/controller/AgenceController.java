@@ -83,6 +83,16 @@ public class AgenceController {
         return agenceMapper.toDto(agenceService.updateAvecNvEmployes(id, agenceMapper.fromDto(agence)));
     }
 
+    @GetMapping("/nom/{nom}")
+    public AgenceDTO findByNom(@PathVariable String nom) {
+        return agenceMapper.toDto(agenceService.findByNom(nom));
+    }
+
+    @GetMapping("/adresse/{adresse}")
+    public List<AgenceDTO> findByAdresseContaining(@PathVariable String adresse) {
+        return agenceMapper.toDtoList(agenceService.findByAdresseContaining(adresse));
+    }
+
     @GetMapping(ID_PATH + "/simuler")
     public String simuler(@PathVariable Long id,
                           @RequestParam int jours,

@@ -10,11 +10,14 @@ import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> implements IVehiculeService {
 
+    private final IVehiculeRepository vehiculeRepository;
     private final Map<String, IOffreStrategy> offres;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
@@ -22,6 +25,7 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
     public VehiculeServiceImpl(IVehiculeRepository vehiculeRepository, Map<String, IOffreStrategy> offres,
                                IAgenceRepository agenceRepository, IEquipementRepository equipementRepository) {
         super(vehiculeRepository);
+        this.vehiculeRepository = vehiculeRepository;
         this.offres = offres;
         this.agenceRepository = agenceRepository;
         this.equipementRepository = equipementRepository;
@@ -87,5 +91,10 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
     public void affecterEquipement(Long idVehicule, Long idEquipement) {
         findById(idVehicule).getEquipements().add(equipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", String.valueOf(idEquipement))));
+    }
+
+    @Override
+    public List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarifJournalier) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarifJournalier);
     }
 }

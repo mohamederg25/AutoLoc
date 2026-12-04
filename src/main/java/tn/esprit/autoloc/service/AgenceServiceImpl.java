@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
@@ -7,17 +8,23 @@ import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.MultipleChoicesException;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+
+import java.util.List;
 
 @Service
 public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implements IAgenceService {
 
+    private final IAgenceRepository agenceRepository;
     private final IVehiculeService vehiculeService;
     private final IEmployeService employeService;
 
     public AgenceServiceImpl(IAgenceRepository agenceRepository, IVehiculeService vehiculeService,
                              IEmployeService employeService) {
         super(agenceRepository);
+        this.agenceRepository = agenceRepository;
         this.vehiculeService = vehiculeService;
         this.employeService = employeService;
     }
@@ -76,6 +83,21 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
         }
         agenceModifiee.setEffectif(agence.getEmployes().size());
         return repository.save(agenceModifiee);
+    }
+
+    @Override
+    public Agence findByNom(String nom) {
+        try {
+            return agenceRepository.findByNom(nom)
+                    .orElseThrow(() -> new ResourceNotFoundException(getEntityName(), "nom", nom));
+        } catch (IncorrectResultSizeDataAccessException e) {
+            throw new MultipleChoicesException(getEntityName(), "nom", nom);
+        }
+    }
+
+    @Override
+    public List<Agence> findByAdresseContaining(String adresse) {
+        return agenceRepository.findByAdresseContaining(adresse);
     }
 
     @Override
