@@ -1,0 +1,10 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/findByNom'
+method: POST
+order: 9100
+body:
+  type: formdata
+  content:
+    - key: nom
+      type: text
+      value: 'AutoLoc Centre'

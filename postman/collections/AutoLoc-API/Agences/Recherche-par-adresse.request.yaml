@@ -1,0 +1,10 @@
+$kind: http-request
+url: '{{asiApiUrl}}/agences/findByAdresse'
+method: POST
+order: 9400
+body:
+  type: formdata
+  content:
+    - key: adresse
+      type: text
+      value: 'Lac'

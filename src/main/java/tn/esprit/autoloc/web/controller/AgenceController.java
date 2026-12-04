@@ -83,8 +83,8 @@ public class AgenceController {
         return agenceMapper.toDto(agenceService.updateAvecNvEmployes(id, agenceMapper.fromDto(agence)));
     }
 
-    @GetMapping("/adresse/{adresse}")
-    public List<AgenceDTO> findByAdresseContaining(@PathVariable String adresse) {
+    @PostMapping("/findByAdresse")
+    public List<AgenceDTO> findByAdresseContaining(@RequestParam String adresse) {
         return agenceMapper.toDtoList(agenceService.findByAdresseContaining(adresse));
     }
 
