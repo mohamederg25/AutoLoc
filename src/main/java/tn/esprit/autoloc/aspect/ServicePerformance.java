@@ -5,6 +5,7 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @Aspect
@@ -18,8 +19,8 @@ public class ServicePerformance {
         long debut = System.currentTimeMillis();
         Object resultat = joinPoint.proceed();
         long temps = System.currentTimeMillis() - debut;
-        logger.info("Temps d'exécution de la méthode " + joinPoint.getSignature().getName()
-                + " de la classe " + joinPoint.getSignature().getDeclaringTypeName() + " : " + temps + " ms");
+        logger.log(Level.INFO, "Temps d''exécution de la méthode {0} de la classe {1} : {2} ms",
+                new Object[]{joinPoint.getSignature().getName(), joinPoint.getSignature().getDeclaringTypeName(), temps});
         return resultat;
     }
 }
