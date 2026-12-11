@@ -17,5 +17,5 @@ public interface IAgenceService extends IGenericService<Agence, Long>, IAgenceSi
 
     List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules();
 
-    void controlerEffectif();
+    void checkEffectif();
 }

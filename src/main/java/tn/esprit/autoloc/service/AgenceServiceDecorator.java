@@ -68,8 +68,8 @@ public abstract class AgenceServiceDecorator implements IAgenceService {
     }
 
     @Override
-    public void controlerEffectif() {
-        agenceService.controlerEffectif();
+    public void checkEffectif() {
+        agenceService.checkEffectif();
     }
 
     @Override

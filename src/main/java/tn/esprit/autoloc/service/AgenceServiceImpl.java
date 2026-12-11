@@ -116,7 +116,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     @Override
     @Scheduled(fixedRate = 15000)
     @ReportBehavior(type = ReportType.LOGGER)
-    public void controlerEffectif() {
+    public void checkEffectif() {
         IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
         reporter.putHeader("Contrôle de l'effectif des agences");
 
