@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
@@ -114,6 +115,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
 
     @Override
     @ReportBehavior(type = ReportType.LOGGER)
+    @Scheduled(fixedRate = 15000)
     public void checkEffectif() {
         IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
 
