@@ -118,7 +118,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     @ReportBehavior(type = ReportType.LOGGER)
     public void checkEffectif() {
         IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
-        reporter.putHeader("Contrôle de l'effectif des agences");
+        reporter.putHeader("La vérification des l'effectif est en cours...");
 
         for (AgenceNbVehiculesDTO agence : getRepository().retrieveAgencesAvecNbEmployes()) {
             if (agence.getEffectif() != agence.getNbEmployes()) {
