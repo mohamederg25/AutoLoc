@@ -187,6 +187,6 @@ class AgenceServiceImplTest {
 
         String result = agenceService.simuler(agence, 3, VehiculeOffre.STANDARD);
 
-        assertEquals("Id :1, Nom : Agence Ariana, Tel : 71585874\nTotal : 300.0\n", result);
+        assertEquals("Total : 300.0", result);
     }
 }

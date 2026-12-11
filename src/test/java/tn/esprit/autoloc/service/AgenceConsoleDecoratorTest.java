@@ -33,9 +33,8 @@ class AgenceConsoleDecoratorTest {
     }
 
     @Test
-    void simulerShouldGenerateConsoleRapport() {
-        String simulation = "Id :1, Nom : Ariana, Tel : 71585874\nTotal : 300.0\n";
-        when(agenceService.simuler(agence, 3, VehiculeOffre.STANDARD)).thenReturn(simulation);
+    void simulerShouldDelegateToService() {
+        when(agenceService.simuler(agence, 3, VehiculeOffre.STANDARD)).thenReturn("Total : 300.0");
 
         String result = decorator.simuler(agence, 3, VehiculeOffre.STANDARD);
 

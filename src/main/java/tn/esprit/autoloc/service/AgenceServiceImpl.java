@@ -7,7 +7,6 @@ import tn.esprit.autoloc.Utils;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
-import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.io.AgenceReporterFactory;
@@ -130,20 +129,20 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     }
 
     @Override
+    @ReportBehavior(type = ReportType.HYBRID)
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
-        StringBuilder stringBuilder = new StringBuilder();
+        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
 
-        stringBuilder.append("Id :").append(agence.getIdAgence())
-                .append(", Nom : ").append(agence.getNom())
-                .append(", Tel : ").append(agence.getTelephone()).append("\n");
+        reporter.putHeader("Id : " + agence.getIdAgence() + ", Nom : " + agence.getNom()
+                + ", Tel : " + agence.getTelephone());
 
         double total = 0;
 
-        for (Vehicule vehicule : agence.getVehicules()) {
+        for (var vehicule : agence.getVehicules()) {
             total += vehiculeService.calculTarif(vehicule, nbJours, offre);
         }
 
-        stringBuilder.append("Total : ").append(total).append("\n");
-        return stringBuilder.toString();
+        reporter.putTarif("Total : " + total);
+        return reporter.getString();
     }
 }
