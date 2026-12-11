@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
@@ -114,18 +113,11 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     }
 
     @Override
-    @Scheduled(fixedRate = 15000)
     @ReportBehavior(type = ReportType.LOGGER)
     public void checkEffectif() {
         IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
-        reporter.putHeader("La vérification de l'effectif est en cours...");
 
-        for (AgenceNbVehiculesDTO agence : getRepository().retrieveAgencesAvecNbEmployes()) {
-            if (agence.getEffectif() != agence.getNbEmployes()) {
-                reporter.putEffectif("Agence " + agence.getIdAgence() + " (" + agence.getNom() + ") : effectif = "
-                        + agence.getEffectif() + ", nbEmployes = " + agence.getNbEmployes());
-            }
-        }
+        reporter.putHeader("La vérification de l'effectif est en cours...");
     }
 
     @Override
