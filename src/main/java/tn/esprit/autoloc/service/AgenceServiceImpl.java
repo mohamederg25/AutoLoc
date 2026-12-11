@@ -6,14 +6,20 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.AgenceVehiculeCountDTO;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+
+import java.util.List;
 
 @Service
 @Primary
 public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implements IAgenceService {
 
+    private final IAgenceRepository agenceRepository;
+
     public AgenceServiceImpl(IAgenceRepository agenceRepository) {
         super(agenceRepository);
+        this.agenceRepository = agenceRepository;
     }
 
     @Override
@@ -32,6 +38,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
         target.setVille(source.getVille());
         target.setAdresse(source.getAdresse());
         target.setTelephone(source.getTelephone());
+        target.setEffectif(source.getEffectif());
     }
 
     @Override
@@ -59,5 +66,10 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     public boolean hasVehicules(Long id) {
         Agence agence = findById(id);
         return agence.getVehicules() != null && !agence.getVehicules().isEmpty();
+    }
+
+    @Override
+    public List<AgenceVehiculeCountDTO> findAgencesAvecNombreVehicules() {
+        return agenceRepository.findAgencesAvecNombreVehicules();
     }
 }

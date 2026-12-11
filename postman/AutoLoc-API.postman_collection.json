@@ -16,8 +16,12 @@
             "header": [],
             "url": {
               "raw": "{{asiApiUrl}}/agences",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences"
+              ]
             }
           },
           "event": [
@@ -45,8 +49,13 @@
             "header": [],
             "url": {
               "raw": "{{asiApiUrl}}/agences/{{agenceId}}",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "{{agenceId}}"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "{{agenceId}}"
+              ]
             }
           },
           "event": [
@@ -73,8 +82,13 @@
             "header": [],
             "url": {
               "raw": "{{asiApiUrl}}/agences/9999",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "9999"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "9999"
+              ]
             }
           },
           "event": [
@@ -99,15 +113,24 @@
           "name": "Ajout-sans-id",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nom\": \"Agence Marsa\",\n  \"ville\": \"La Marsa\",\n  \"adresse\": \"12 Avenue Habib Bourguiba\",\n  \"telephone\": \"71777777\"\n}"
             },
             "url": {
               "raw": "{{asiApiUrl}}/agences",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences"
+              ]
             }
           },
           "event": [
@@ -133,15 +156,24 @@
           "name": "Ajout-avec-id",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"idAgence\": 1,\n  \"nom\": \"Agence Marsa\",\n  \"ville\": \"La Marsa\",\n  \"adresse\": \"12 Avenue Habib Bourguiba\",\n  \"telephone\": \"71777777\"\n}"
             },
             "url": {
               "raw": "{{asiApiUrl}}/agences",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences"
+              ]
             }
           },
           "event": [
@@ -162,15 +194,25 @@
           "name": "Modification-existante",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nom\": \"Agence Marsa\",\n  \"ville\": \"La Marsa\",\n  \"adresse\": \"12 Avenue Habib Bourguiba\",\n  \"telephone\": \"71888888\"\n}"
             },
             "url": {
               "raw": "{{asiApiUrl}}/agences/{{agenceId}}",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "{{agenceId}}"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "{{agenceId}}"
+              ]
             }
           },
           "event": [
@@ -194,15 +236,25 @@
           "name": "Modification-inexistante",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nom\": \"Agence inconnue\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"1 Rue X\",\n  \"telephone\": \"71000000\"\n}"
             },
             "url": {
               "raw": "{{asiApiUrl}}/agences/9999",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "9999"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "9999"
+              ]
             }
           },
           "event": [
@@ -226,8 +278,13 @@
             "header": [],
             "url": {
               "raw": "{{asiApiUrl}}/agences/{{agenceId}}",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "{{agenceId}}"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "{{agenceId}}"
+              ]
             }
           },
           "event": [
@@ -254,8 +311,13 @@
             "header": [],
             "url": {
               "raw": "{{asiApiUrl}}/agences/9999",
-              "host": ["{{asiApiUrl}}"],
-              "path": ["agences", "9999"]
+              "host": [
+                "{{asiApiUrl}}"
+              ],
+              "path": [
+                "agences",
+                "9999"
+              ]
             }
           },
           "event": [
@@ -273,6 +335,352 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Chapitre 11 - Keywords & JPQL",
+      "item": [
+        {
+          "name": "Véhicules",
+          "item": [
+            {
+              "name": "Immatriculation-existante",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/immatriculation/{{vehiculeImmatriculation}}",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "immatriculation",
+                    "{{vehiculeImmatriculation}}"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Immatriculation retournée\", function () {",
+                      "    pm.expect(pm.response.json().immatriculation).to.eql(pm.collectionVariables.get(\"vehiculeImmatriculation\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Immatriculation-introuvable",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/immatriculation/INCONNU",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "immatriculation",
+                    "INCONNU"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "pm.test(\"Corps d'erreur JSON\", function () {",
+                      "    pm.expect(pm.response.json().status).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Effectif-agence-superieur-ou-egal",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/effectif/{{effectifMin}}",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "effectif",
+                    "{{effectifMin}}"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Réponse JSON de type tableau\", function () {",
+                      "    pm.response.to.be.json;",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const effectifMin = Number(pm.collectionVariables.get(\"effectifMin\"));",
+                      "pm.test(\"Effectif des agences respecté\", function () {",
+                      "    pm.response.json().forEach(function (v) {",
+                      "        pm.expect(v.agence.effectif).to.be.at.least(effectifMin);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Marques",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/marques",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "marques"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Réponse JSON de type tableau\", function () {",
+                      "    pm.response.to.be.json;",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Tarif-superieur-moyenne",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/tarif-superieur-moyenne",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "tarif-superieur-moyenne"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Réponse JSON de type tableau\", function () {",
+                      "    pm.response.to.be.json;",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Tri décroissant par tarif\", function () {",
+                      "    const tarifs = pm.response.json().map(function (v) { return Number(v.tarifJournalier); });",
+                      "    const trie = tarifs.slice().sort(function (a, b) { return b - a; });",
+                      "    pm.expect(tarifs).to.eql(trie);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Vehicule-par-defaut",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/vehicules/defaut",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "defaut"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 201\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "pm.test(\"Immatriculation datée du jour\", function () {",
+                      "    pm.expect(pm.response.json().immatriculation).to.match(/^AUTO-\\d{8}-\\d{4}$/);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Agences",
+          "item": [
+            {
+              "name": "Avec-nombre-de-vehicules",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/agences/avec-nombre-vehicules",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "avec-nombre-vehicules"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Réponse JSON de type tableau\", function () {",
+                      "    pm.response.to.be.json;",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Nombre de véhicules présent\", function () {",
+                      "    pm.response.json().forEach(function (a) {",
+                      "        pm.expect(a.nombreVehicules).to.be.a(\"number\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Contrats",
+          "item": [
+            {
+              "name": "Annee-courante",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{asiApiUrl}}/contrats/annee-courante",
+                  "host": [
+                    "{{asiApiUrl}}"
+                  ],
+                  "path": [
+                    "contrats",
+                    "annee-courante"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Statut 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test(\"Réponse JSON de type tableau\", function () {",
+                      "    pm.response.to.be.json;",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const annee = new Date().getFullYear();",
+                      "pm.test(\"Signés dans l'année en cours\", function () {",
+                      "    pm.response.json().forEach(function (c) {",
+                      "        pm.expect(Number(c.dateSignature.slice(0, 4))).to.eql(annee);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [
@@ -283,6 +691,14 @@
     {
       "key": "agenceId",
       "value": "1"
+    },
+    {
+      "key": "vehiculeImmatriculation",
+      "value": "TU-CH11-B-202"
+    },
+    {
+      "key": "effectifMin",
+      "value": "10"
     }
   ]
 }

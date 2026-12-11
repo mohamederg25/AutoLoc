@@ -36,6 +36,13 @@ public class ContratController {
         return contratService.findAll();
     }
 
+    @Operation(summary = "Lister les contrats signés dans l'année en cours (JPQL)")
+    @ApiResponse(responseCode = "200", description = "Liste des contrats de l'année en cours")
+    @GetMapping("/annee-courante")
+    public List<Contrat> findContratsAnneeCourante() {
+        return contratService.findContratsAnneeCourante();
+    }
+
     @Operation(summary = "Consulter un contrat")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Contrat trouvé"),

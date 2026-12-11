@@ -25,6 +25,9 @@ public class Agence {
 
     private String telephone;
 
+    @Column(nullable = false)
+    private Integer effectif = 0;
+
     @JsonIgnore
     @OneToMany(mappedBy = "agence", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     private Set<Vehicule> vehicules ;

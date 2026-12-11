@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceVehiculeCountDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -34,6 +35,13 @@ public class AgenceController {
     @GetMapping
     public List<Agence> findAll() {
         return agenceService.findAll();
+    }
+
+    @Operation(summary = "Lister les agences avec leur nombre de véhicules (JPQL)")
+    @ApiResponse(responseCode = "200", description = "Liste des agences et de leur effectif de véhicules")
+    @GetMapping("/avec-nombre-vehicules")
+    public List<AgenceVehiculeCountDTO> findAgencesAvecNombreVehicules() {
+        return agenceService.findAgencesAvecNombreVehicules();
     }
 
     @Operation(summary = "Consulter une agence")

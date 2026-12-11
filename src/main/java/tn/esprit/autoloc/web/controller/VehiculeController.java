@@ -36,6 +36,47 @@ public class VehiculeController {
         return vehiculeService.findAll();
     }
 
+    @Operation(summary = "Consulter un véhicule par immatriculation (JPQL)")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
+            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
+    })
+    @GetMapping("/immatriculation/{immatriculation}")
+    public Vehicule findByImmatriculation(
+            @Parameter(description = "Immatriculation du véhicule") @PathVariable String immatriculation) {
+        return vehiculeService.findByImmatriculation(immatriculation);
+    }
+
+    @Operation(summary = "Véhicules des agences dont l'effectif est supérieur ou égal à une valeur")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @GetMapping("/effectif/{effectif}")
+    public List<Vehicule> findByEffectifAgenceSuperieurOuEgal(
+            @Parameter(description = "Effectif minimal de l'agence") @PathVariable int effectif) {
+        return vehiculeService.findByEffectifAgenceSuperieurOuEgal(effectif);
+    }
+
+    @Operation(summary = "Lister les marques des véhicules")
+    @ApiResponse(responseCode = "200", description = "Liste des marques")
+    @GetMapping("/marques")
+    public List<String> findAllMarques() {
+        return vehiculeService.findAllMarques();
+    }
+
+    @Operation(summary = "Véhicules dont le tarif journalier dépasse la moyenne, triés du plus cher au moins cher")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @GetMapping("/tarif-superieur-moyenne")
+    public List<Vehicule> findByTarifJournalierSuperieurMoyenne() {
+        return vehiculeService.findByTarifJournalierSuperieurMoyenne();
+    }
+
+    @Operation(summary = "Créer un véhicule par défaut daté du jour")
+    @ApiResponse(responseCode = "201", description = "Véhicule créé")
+    @PostMapping("/defaut")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Vehicule createVehiculeParDefaut() {
+        return vehiculeService.createVehiculeParDefaut();
+    }
+
     @Operation(summary = "Consulter un véhicule")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
