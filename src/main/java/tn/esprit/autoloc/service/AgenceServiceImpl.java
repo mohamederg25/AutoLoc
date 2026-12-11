@@ -120,6 +120,13 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
         IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
 
         reporter.putHeader("La vérification de l'effectif est en cours...");
+
+        for (AgenceNbVehiculesDTO agence : getRepository().retrieveAgencesAvecNbEmployes()) {
+            if (agence.getEffectif() != agence.getNbEmployes()) {
+                reporter.putEffectif("Agence " + agence.getIdAgence() + " (" + agence.getNom() + ") : effectif = "
+                        + agence.getEffectif() + ", nbEmployes = " + agence.getNbEmployes());
+            }
+        }
     }
 
     @Override
