@@ -16,4 +16,9 @@ public interface IAgenceRepository extends JpaRepository<Agence, Long> {
             "FROM Agence a LEFT JOIN a.vehicules v " +
             "GROUP BY a.idAgence, a.nom")
     List<AgenceNbVehiculesDTO> retrieveAgencesAvecNbVehicules();
+
+    @Query("SELECT new tn.esprit.autoloc.repository.AgenceNbVehiculesDTO(a.idAgence, a.nom, a.effectif, COUNT(e)) " +
+            "FROM Agence a LEFT JOIN a.employes e " +
+            "GROUP BY a.idAgence, a.nom, a.effectif")
+    List<AgenceNbVehiculesDTO> retrieveAgencesAvecNbEmployes();
 }

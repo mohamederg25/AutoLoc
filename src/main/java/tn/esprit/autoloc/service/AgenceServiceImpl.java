@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
@@ -9,6 +10,10 @@ import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.io.AgenceReporterFactory;
+import tn.esprit.autoloc.io.IAgenceReporter;
+import tn.esprit.autoloc.io.ReportBehavior;
+import tn.esprit.autoloc.io.ReportType;
 import tn.esprit.autoloc.repository.AgenceNbVehiculesDTO;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
@@ -107,6 +112,21 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long> implemen
     @Override
     public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
         return getRepository().retrieveAgencesAvecNbVehicules();
+    }
+
+    @Override
+    @Scheduled(fixedRate = 15000)
+    @ReportBehavior(type = ReportType.LOGGER)
+    public void controlerEffectif() {
+        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
+        reporter.putHeader("Contrôle de l'effectif des agences");
+
+        for (AgenceNbVehiculesDTO agence : getRepository().retrieveAgencesAvecNbEmployes()) {
+            if (agence.getEffectif() != agence.getNbEmployes()) {
+                reporter.putEffectif("Agence " + agence.getIdAgence() + " (" + agence.getNom() + ") : effectif = "
+                        + agence.getEffectif() + ", nbEmployes = " + agence.getNbEmployes());
+            }
+        }
     }
 
     @Override

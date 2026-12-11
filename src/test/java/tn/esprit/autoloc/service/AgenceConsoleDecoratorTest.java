@@ -7,8 +7,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.io.IRapport;
-import tn.esprit.autoloc.io.RapportFactory;
 
 import java.util.List;
 
@@ -24,19 +22,13 @@ class AgenceConsoleDecoratorTest {
     @Mock
     private IAgenceService agenceService;
 
-    @Mock
-    private RapportFactory rapportFactory;
-
-    @Mock
-    private IRapport rapport;
-
     private AgenceConsoleDecorator decorator;
 
     private Agence agence;
 
     @BeforeEach
     void setUp() {
-        decorator = new AgenceConsoleDecorator(agenceService, rapportFactory);
+        decorator = new AgenceConsoleDecorator(agenceService);
         agence = new Agence();
     }
 
@@ -44,13 +36,10 @@ class AgenceConsoleDecoratorTest {
     void simulerShouldGenerateConsoleRapport() {
         String simulation = "Id :1, Nom : Ariana, Tel : 71585874\nTotal : 300.0\n";
         when(agenceService.simuler(agence, 3, VehiculeOffre.STANDARD)).thenReturn(simulation);
-        when(rapportFactory.getRapport("CONSOLE")).thenReturn(rapport);
-        when(rapport.generer(simulation)).thenReturn("Total : 300.0");
 
         String result = decorator.simuler(agence, 3, VehiculeOffre.STANDARD);
 
         assertEquals("Total : 300.0", result);
-        verify(rapport).generer(simulation);
     }
 
     @Test

@@ -5,22 +5,26 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.io.RapportFactory;
+import tn.esprit.autoloc.io.AgenceReporterFactory;
+import tn.esprit.autoloc.io.IAgenceReporter;
+import tn.esprit.autoloc.io.ReportBehavior;
+import tn.esprit.autoloc.io.ReportType;
 
 @Service
 @Primary
 public class AgenceConsoleDecorator extends AgenceServiceDecorator {
 
-    private final RapportFactory rapportFactory;
-
-    public AgenceConsoleDecorator(@Qualifier("agenceServiceImpl") IAgenceService agenceService,
-                                  RapportFactory rapportFactory) {
+    public AgenceConsoleDecorator(@Qualifier("agenceServiceImpl") IAgenceService agenceService) {
         super(agenceService);
-        this.rapportFactory = rapportFactory;
     }
 
     @Override
+    @ReportBehavior(type = ReportType.HYBRID)
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
-        return rapportFactory.getRapport("CONSOLE").generer(super.simuler(agence, nbJours, offre));
+        String[] lignes = super.simuler(agence, nbJours, offre).split("\n");
+        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
+        reporter.putHeader(lignes[0]);
+        reporter.putTarif(lignes[1]);
+        return reporter.getString();
     }
 }

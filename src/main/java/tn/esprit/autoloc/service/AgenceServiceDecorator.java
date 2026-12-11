@@ -68,6 +68,11 @@ public abstract class AgenceServiceDecorator implements IAgenceService {
     }
 
     @Override
+    public void controlerEffectif() {
+        agenceService.controlerEffectif();
+    }
+
+    @Override
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
         return agenceService.simuler(agence, nbJours, offre);
     }
