@@ -38,7 +38,7 @@ class AgenceTests {
         this.agenceService = agenceService;
     }
 
-    @Test
+    @org.junit.Test
     void basicAddAgence() {
         Agence agence = addAgence(basicAgenceRepository);
         Assertions.assertNotNull(agence.getIdAgence());
